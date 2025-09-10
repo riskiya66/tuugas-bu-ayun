@@ -1,0 +1,176 @@
+<html>
+  <head>
+    <title>BIODATA</title>
+    <header>BIODATA</header>
+  </head><br>
+
+  <body>
+    <div class="center">
+      <form id="formbiodata">
+        <label for="Nama">Nama</label><br>
+        <input type="text" id="Nama" name="Nama" placeholder="Masukkan Nama..." required><br><br>
+
+        <label for="Kelas">Kelas</label><br>
+        <input type="text" id="Kelas" name="Kelas" placeholder="Masukkan kelas..." required><br><br>
+
+        <label for="Tanggal lahir">Tanggal lahir</label><br>
+        <input type="date" id="tanggal" name="tangal"><br><br>
+
+        <label for="Jenis kelamin">Jenis kelamin</label>
+        <div class="gender-group">
+          <input type="radio" id="Laki-laki" name="gender" value="Laki-laki">
+          <label for="Laki-laki">Laki-laki</label>
+
+          <input type="radio" id="Perempuan" name="gender" value="Perempuan">
+          <label for="Perempuan">Perempuan</label>
+        </div>
+
+        <label for="Agama">Agama</label><br>
+        <select id="agama" name="agama">
+          <option>- Pilih Agama -</option>
+          <option>Islam</option>
+          <option>Kristen</option>
+          <option>Katolik</option>
+          <option>Hindu</option>
+          <option>Buddha</option>
+          <option>Konghucu</option>
+        </select><br><br>
+
+        <label for="Alamat">Alamat Lengkap</label><br>
+        <textarea id="alamat" name="alamat"></textarea><br><br>
+
+        <button type="submit">SUBMIT</button>
+      </form>
+    </div>
+
+    <hr>
+    <h3>HASIL BIODATA</h3>
+    <div id="hasil"></div>
+
+    <script>
+      document.getElementById("formbiodata").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let nama = document.getElementById("Nama").value;
+        let kelas = document.getElementById("Kelas").value;
+        let tanggal = document.getElementById("tanggal").value;
+        let gender = document.querySelector("input[name='gender']:checked")?.value || "-";
+        let agama = document.getElementById("agama").value;
+        let alamat = document.getElementById("alamat").value;
+
+        document.getElementById("hasil").innerHTML = `
+          <div class="card">
+            <p><strong>Nama         :</strong> ${nama}</p>
+            <p><strong>Kelas        :</strong> ${kelas}</p>
+            <p><strong>Tanggal Lahir:</strong> ${tanggal}</p>
+            <p><strong>Jenis Kelamin:</strong> ${gender}</p>
+            <p><strong>Agama        :</strong> ${agama}</p>
+            <p><strong>Alamat       :</strong> ${alamat}</p>
+          </div>`;
+      });
+    </script>
+
+    <style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #a1c4fd, #c2e9fb); 
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 20px;
+    color: white;
+    background: #4a90e2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+  }
+
+  .center {
+    width: 400px;
+    background: white;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+  }
+
+  form input[type="text"],
+  form input[type="date"],
+  form select,
+  form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+  }
+
+   .gender-group {
+        display: flex;
+        gap: 15px; 
+        align-items: center;
+        margin-top: 15px;
+        margin-bottom: 15px;
+   }
+
+  form input:focus,
+  form select:focus,
+  form textarea:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #357ABD;
+  }
+
+  h3 {
+    text-align: center;
+    margin-top: 20px;
+    color: #222;
+  }
+
+  #hasil {
+    width: 400px;
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    line-height: 1.6;
+  }
+
+  #hasil p strong {
+    color: #4a90e2;
+    display: inline-block;
+    width: 130px;
+  }
+</style>
+  </body>
+</html>
